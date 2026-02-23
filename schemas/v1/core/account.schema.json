@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "core/account.schema.json",
+  "title": "Account",
+  "type": "object",
+  "required": ["id", "billing", "status", "metadata"],
+  "properties": {
+    "id": { "$ref": "../common/uuid.schema.json" },
+    "billing": {
+      "type": "object",
+      "required": ["address"],
+      "properties": {
+        "address": { "$ref": "../common/address.schema.json" }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Active", "Suspended", "Closed"]
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Free-form metadata object"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "core/transaction.schema.json",
+  "title": "Transaction",
+  "type": "object",
+  "required": ["id", "accountId", "currency", "amount"],
+  "properties": {
+    "id": { "$ref": "../common/uuid.schema.json" },
+    "accountId": { "$ref": "../common/uuid.schema.json" },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code"
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "timestamp": { "$ref": "../common/timestamp.schema.json" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/address.schema.json",
+  "title": "Address",
+  "type": "object",
+  "required": ["street", "city", "postalCode", "country"],
+  "properties": {
+    "street": { "type": "string" },
+    "city": { "type": "string" },
+    "postalCode": { "type": "string" },
+    "country": { "type": "string" }
+  },
+  "additionalProperties": false
+}
